@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo API — SLA Report</title>
+<style>
+  :root { --ink:#0f172a; --mut:#64748b; --ok:#059669; --bad:#dc2626; --line:#e2e8f0; }
+  * { box-sizing: border-box; }
+  body { font: 15px/1.5 -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+         color: var(--ink); max-width: 880px; margin: 32px auto; padding: 0 24px; }
+  h1 { font-size: 24px; margin: 0 0 2px; }
+  .sub { color: var(--mut); margin-bottom: 24px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; }
+  .card { border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+  .card .k { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--mut); }
+  .card .v { font-size: 24px; font-weight: 700; margin-top: 4px; }
+  .badge { display: inline-block; padding: 4px 12px; border-radius: 999px; font-weight: 700; }
+  .pass { background: #ecfdf5; color: var(--ok); }
+  .fail { background: #fef2f2; color: var(--bad); }
+  table { width: 100%; border-collapse: collapse; margin-top: 24px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--mut); }
+  td.num, th.num { text-align: right; }
+  .foot { margin-top: 32px; font-size: 12px; color: var(--mut); border-top: 1px solid var(--line); padding-top: 12px; }
+  @media print { body { max-width: none; margin: 0; } .card { break-inside: avoid; } }
+</style>
+</head>
+<body>
+  <h1>Demo API — SLA Report</h1>
+  <div class="sub">Acme Widgets · 2026-12 (demo)</div>
+
+  <div class="grid">
+    <div class="card"><div class="k">Total requests</div><div class="v">2,050</div></div>
+    <div class="card"><div class="k">5xx errors</div><div class="v">72</div></div>
+    <div class="card"><div class="k">Error rate</div><div class="v">3.5122%</div></div>
+    <div class="card"><div class="k">Availability</div><div class="v">96.4878%</div></div>
+    <div class="card"><div class="k">P50 latency</div><div class="v">199.01 ms</div></div>
+    <div class="card"><div class="k">P95 latency</div><div class="v">392.55 ms</div></div>
+    <div class="card"><div class="k">P99 latency</div><div class="v">2813.96 ms</div></div>
+  </div>
+
+  <h2 style="margin-top:28px">SLA target 99.9% — <span class="badge fail">FAIL</span></h2>
+  <table>
+    <tr><th>Metric</th><th class="num">Value</th></tr>
+    <tr><td>Measured availability</td><td class="num">96.4878%</td></tr>
+    <tr><td>Allowed errors (budget)</td><td class="num">2.05</td></tr>
+    <tr><td>Errors used</td><td class="num">72</td></tr>
+    <tr><td>Error budget remaining</td><td class="num">-69.95 (-3412.2%)</td></tr>
+  </table>
+
+  <h2 style="margin-top:28px">Status code distribution</h2>
+  <table>
+    <tr><th>Status</th><th class="num">Requests</th></tr>
+    <tr><td>200</td><td class='num'>1,908</td></tr><tr><td>404</td><td class='num'>70</td></tr><tr><td>500</td><td class='num'>38</td></tr><tr><td>502</td><td class='num'>17</td></tr><tr><td>503</td><td class='num'>17</td></tr>
+  </table>
+
+  <div class="foot">
+    Generated offline by <strong>log-sla-audit-cli</strong> v1.0.0 (MIT open source) —
+    <a href="https://github.com/yourname/log-sla-audit-cli">https://github.com/yourname/log-sla-audit-cli</a>. No log data left your machine.
+  </div>
+</body>
+</html>

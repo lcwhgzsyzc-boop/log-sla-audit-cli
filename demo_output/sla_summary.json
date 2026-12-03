@@ -1,0 +1,64 @@
+{
+  "product": "log-sla-audit-cli",
+  "version": "1.0.0",
+  "generated_at": "2026-12-03T13:03:08+00:00",
+  "service": "Demo API",
+  "client": "Acme Widgets",
+  "period": "2026-12 (demo)",
+  "files": [
+    {
+      "path": "demo_output/demo_nginx_combined.log",
+      "format": "nginx",
+      "lines": 600,
+      "parsed": 600
+    },
+    {
+      "path": "demo_output/demo_nginx_custom.log",
+      "format": "nginx",
+      "lines": 400,
+      "parsed": 400
+    },
+    {
+      "path": "demo_output/demo_alb.log",
+      "format": "alb",
+      "lines": 500,
+      "parsed": 500
+    },
+    {
+      "path": "demo_output/demo_cloudflare.jsonl.gz",
+      "format": "cloudflare",
+      "lines": 550,
+      "parsed": 550
+    }
+  ],
+  "metrics": {
+    "total_requests": 2050,
+    "errors_5xx": 72,
+    "errors_conn": 0,
+    "total_errors": 72,
+    "error_rate_pct": 3.5122,
+    "availability_pct": 96.4878,
+    "p50_ms": 199.01,
+    "p95_ms": 392.55,
+    "p99_ms": 2813.96,
+    "latency_samples": 1050,
+    "status_counts": {
+      "200": 1908,
+      "404": 70,
+      "500": 38,
+      "502": 17,
+      "503": 17
+    },
+    "first_ts": "2026-12-01T00:00:03+00:00",
+    "last_ts": "2026-12-01T10:38:37+00:00"
+  },
+  "sla": {
+    "target_pct": 99.9,
+    "pass": false,
+    "availability_pct": 96.4878,
+    "allowed_errors": 2.05,
+    "errors_used": 72,
+    "budget_remaining": -69.95,
+    "budget_remaining_pct": -3412.2
+  }
+}
