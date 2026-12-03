@@ -84,7 +84,7 @@ forensics (`incidents.csv/json`), multi-SLA targets with contract **service
 credit** calculation, white-label branded monthly reports, and multi-month
 trends?
 
-→ **[Upgrade to log-sla-audit-cli Pro — $16 one-time](https://github.com/lcwhgzsyzc-boop/log-sla-audit-cli/releases)**
+→ **[Upgrade to log-sla-audit-cli Pro — $16 one-time](https://3275766967876.gumroad.com/l/hvxmoy)**
 
 ## License
 
